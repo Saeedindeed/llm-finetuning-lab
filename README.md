@@ -2,7 +2,7 @@
 
 **Parameter-efficient adaptation for customer service, multilingual NLP and developer automation.**
 
-I built three applied fine-tuning experiments to explore how open-weight language models can learn different behaviors and output requirements using supervised fine-tuning (SFT). My focus is on training efficiently, comparing the adapted models against their original baselines, and documenting what works and what does not.
+I completed three applied fine-tuning experiments to explore how open-weight language models can learn different behaviors and output requirements using supervised fine-tuning (SFT). My focus is on training efficiently, comparing the adapted models against their original baselines, and documenting what works and what does not.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black) ![QLoRA](https://img.shields.io/badge/QLoRA-4--bit-555) ![Colab](https://img.shields.io/badge/Google%20Colab-T4%20GPU-F9AB00?logo=googlecolab&logoColor=white)
 
@@ -12,7 +12,7 @@ I built three applied fine-tuning experiments to explore how open-weight languag
 |---|---|---|---|
 | [01 · Pizza Palace](llm-finetuning-portfolio/01_pizza_palace/) | Empathetic, natural and grounded customer service | Qwen3-4B | Trained; [Hub model](https://huggingface.co/SaeedBasheir/Qwen3-4B-Pizza-Hospitality) |
 | [02 · Bilingual News](llm-finetuning-portfolio/02_bilingual_news/) | English and Arabic summaries, 40–45 words each | Qwen3-1.7B | Trained; [Hub model](https://huggingface.co/SaeedBasheir/Qwen3-1.7B-Bilingual-News) |
-| [03 · Git Commit Generator](llm-finetuning-portfolio/03_git_commit_generator/) | Ticket-aware, categorized commit messages | Qwen2.5-Coder-1.5B-Instruct | Training pending |
+| [03 · Git Commit Generator](llm-finetuning-portfolio/03_git_commit_generator/) | Ticket-aware, categorized commit messages | Qwen2.5-Coder-1.5B-Instruct | Trained; [Hub model](https://huggingface.co/SaeedBasheir/Qwen2.5-Coder-1.5B-Commit-Generator) |
 
 ## 01 — Behavioral fine-tuning
 
@@ -76,7 +76,19 @@ Category: defect
 *Illustrative reference format, not a measured model prediction.*
 
 **Dataset:** 90 AI-assisted ticket-and-diff examples across feature, defect and poc.  
-**Evaluation:** Exact ticket and category accuracy, format compliance, description overlap and manual inspection against the diff.
+**Training:** 72 training examples, 9 validation and 9 test; 2 epochs, 36 optimizer steps, 50.1 seconds. Best measured validation loss: 0.724885 at step 36.
+
+| Held-out metric (9 examples) | Base | Fine-tuned |
+|---|---:|---:|
+| Strict format compliance | 1/9 (11.1%) | **9/9 (100%)** |
+| Ticket preservation, independent of format | 9/9 | 9/9 |
+| Correct category, independent of format | 6/9 | **9/9** |
+| Format-gated description ROUGE-L F1 | 0.0139 | 0.3074 |
+| Exact reference match | 0/9 | 0/9 |
+
+The original evaluator counts format failures as incorrect ticket and category predictions. I separately checked the actual outputs to distinguish structural compliance from content accuracy. The base model already preserved every ticket. Fine-tuning improved formatting and category selection, but the test set is small and some generated descriptions lose specificity.
+
+[Published adapter on Hugging Face](https://huggingface.co/SaeedBasheir/Qwen2.5-Coder-1.5B-Commit-Generator)
 
 [Notebook](llm-finetuning-portfolio/03_git_commit_generator/finetune.ipynb) · [Dataset](llm-finetuning-portfolio/03_git_commit_generator/data/) · [Methodology](llm-finetuning-portfolio/03_git_commit_generator/README.md)
 
@@ -101,6 +113,6 @@ Open the relevant notebook in Google Colab with a T4 GPU. Download the repositor
 
 ## Scope and limitations
 
-These are controlled learning experiments, not production-ready systems. My datasets are small, fictional and AI-assisted, and some examples use repeated templates. The repository includes a 370-conversation Pizza Palace fallback split; the historical metrics above refer to the separate original 390-conversation run. I do not compare adapters across different test splits. The Pizza Palace follow-up and bilingual news results above are taken from the exported training and evaluation artifacts. Git commit generation is still pending. The exported artifacts record the two Hub URLs; I have not independently verified the remote adapter files.
+These are controlled learning experiments, not production-ready systems. My datasets are small, fictional and AI-assisted, and some examples use repeated templates. The repository includes a 370-conversation Pizza Palace fallback split; the historical metrics above refer to the separate original 390-conversation run. I do not compare adapters across different test splits. The Pizza Palace follow-up and bilingual news results above are taken from the exported training and evaluation artifacts. The three follow-up experiments have completed training and held-out evaluation. The exported artifacts record all three Hub URLs; remote adapter files have not been independently verified.
 
 I developed this portfolio as an extension of classroom fine-tuning exercises, adapting the tasks, datasets, evaluation and publishing workflow for my own portfolio.
