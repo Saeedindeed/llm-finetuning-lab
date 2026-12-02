@@ -4,45 +4,6 @@
     "val": 40,
     "test": 40
   },
-  "categories": {
-    "train": {
-      "empathy": 29,
-      "clarification": 29,
-      "difficult_customer": 29,
-      "recommendation": 29,
-      "refusal": 29,
-      "multi_turn": 29,
-      "gratitude": 29,
-      "personalization": 29,
-      "proactive": 29,
-      "welcoming": 29
-    },
-    "val": {
-      "clarification": 4,
-      "proactive": 4,
-      "recommendation": 4,
-      "multi_turn": 4,
-      "gratitude": 4,
-      "refusal": 4,
-      "welcoming": 4,
-      "personalization": 4,
-      "difficult_customer": 4,
-      "empathy": 4
-    },
-    "test": {
-      "gratitude": 4,
-      "empathy": 4,
-      "recommendation": 4,
-      "refusal": 4,
-      "multi_turn": 4,
-      "clarification": 4,
-      "welcoming": 4,
-      "proactive": 4,
-      "difficult_customer": 4,
-      "personalization": 4
-    }
-  },
-  "seed": 3407,
   "synthetic": true,
-  "note": "Fallback expansion-only split; not the historical 390-record split."
+  "source": "/content/llm-finetuning-portfolio/01_pizza_palace/data"
 }

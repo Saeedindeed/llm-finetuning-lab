@@ -4,24 +4,6 @@
     "val": 9,
     "test": 9
   },
-  "categories": {
-    "train": {
-      "defect": 24,
-      "feature": 24,
-      "poc": 24
-    },
-    "val": {
-      "poc": 3,
-      "defect": 3,
-      "feature": 3
-    },
-    "test": {
-      "defect": 3,
-      "poc": 3,
-      "feature": 3
-    }
-  },
-  "seed": 3407,
   "synthetic": true,
-  "note": "New synthetic dataset; not a real-world benchmark."
+  "source": "/content/llm-finetuning-portfolio/03_git_commit_generator/data"
 }

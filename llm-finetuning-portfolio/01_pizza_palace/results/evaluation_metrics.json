@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "assistant_turns": 44,
+    "mean_response_words": 56.59
+  },
+  "finetuned": {
+    "assistant_turns": 44,
+    "mean_response_words": 13.27
+  }
+}

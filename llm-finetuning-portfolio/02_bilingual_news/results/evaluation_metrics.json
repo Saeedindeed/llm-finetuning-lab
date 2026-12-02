@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "examples": 12,
+    "format_rate": 0.08333333333333333,
+    "english_40_45_rate": 0,
+    "arabic_40_45_rate": 0,
+    "both_lengths_rate": 0,
+    "english_rouge_l_f1": 0.03333333333333333,
+    "arabic_rouge_l_f1": 0.01075268817204301
+  },
+  "finetuned": {
+    "examples": 12,
+    "format_rate": 1,
+    "english_40_45_rate": 0.16666666666666666,
+    "arabic_40_45_rate": 0.25,
+    "both_lengths_rate": 0.16666666666666666,
+    "english_rouge_l_f1": 0.6143514632095547,
+    "arabic_rouge_l_f1": 0.47024307264592813
+  }
+}

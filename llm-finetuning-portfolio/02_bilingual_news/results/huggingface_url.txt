@@ -1,0 +1,1 @@
+https://huggingface.co/SaeedBasheir/Qwen3-1.7B-Bilingual-News

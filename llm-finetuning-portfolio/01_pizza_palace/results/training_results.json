@@ -1,0 +1,186 @@
+{
+  "training_metrics": {
+    "train_runtime": 146.6668,
+    "train_samples_per_second": 3.955,
+    "train_steps_per_second": 0.505,
+    "total_flos": 865056400896000.0,
+    "train_loss": 2.1931739948891305,
+    "epoch": 2.0
+  },
+  "best_metric": 1.5645393133163452,
+  "best_checkpoint": "/content/drive/MyDrive/llm-finetuning-portfolio/01_pizza_palace/20261202_091536/checkpoints/checkpoint-74",
+  "global_step": 74,
+  "log_history": [
+    {
+      "loss": 6.558214569091797,
+      "grad_norm": 7.347333908081055,
+      "learning_rate": 8e-05,
+      "epoch": 0.13793103448275862,
+      "step": 5
+    },
+    {
+      "loss": 3.8925094604492188,
+      "grad_norm": 4.51528263092041,
+      "learning_rate": 9.420289855072463e-05,
+      "epoch": 0.27586206896551724,
+      "step": 10
+    },
+    {
+      "eval_loss": 2.5827059745788574,
+      "eval_runtime": 2.9356,
+      "eval_samples_per_second": 13.626,
+      "eval_steps_per_second": 6.813,
+      "epoch": 0.27586206896551724,
+      "step": 10
+    },
+    {
+      "loss": 2.175002670288086,
+      "grad_norm": 1.5268975496292114,
+      "learning_rate": 8.695652173913044e-05,
+      "epoch": 0.41379310344827586,
+      "step": 15
+    },
+    {
+      "loss": 2.0886884689331056,
+      "grad_norm": 1.5086904764175415,
+      "learning_rate": 7.971014492753623e-05,
+      "epoch": 0.5517241379310345,
+      "step": 20
+    },
+    {
+      "eval_loss": 2.0445189476013184,
+      "eval_runtime": 3.0157,
+      "eval_samples_per_second": 13.264,
+      "eval_steps_per_second": 6.632,
+      "epoch": 0.5517241379310345,
+      "step": 20
+    },
+    {
+      "loss": 1.9997991561889648,
+      "grad_norm": 1.5896579027175903,
+      "learning_rate": 7.246376811594203e-05,
+      "epoch": 0.6896551724137931,
+      "step": 25
+    },
+    {
+      "loss": 1.9084953308105468,
+      "grad_norm": 1.7876054048538208,
+      "learning_rate": 6.521739130434783e-05,
+      "epoch": 0.8275862068965517,
+      "step": 30
+    },
+    {
+      "eval_loss": 1.8071610927581787,
+      "eval_runtime": 3.0167,
+      "eval_samples_per_second": 13.259,
+      "eval_steps_per_second": 6.63,
+      "epoch": 0.8275862068965517,
+      "step": 30
+    },
+    {
+      "loss": 1.7879793167114257,
+      "grad_norm": 1.8826189041137695,
+      "learning_rate": 5.797101449275363e-05,
+      "epoch": 0.9655172413793104,
+      "step": 35
+    },
+    {
+      "loss": 1.7066892623901366,
+      "grad_norm": 1.7969447374343872,
+      "learning_rate": 5.072463768115943e-05,
+      "epoch": 1.0827586206896551,
+      "step": 40
+    },
+    {
+      "eval_loss": 1.702096939086914,
+      "eval_runtime": 3.1377,
+      "eval_samples_per_second": 12.748,
+      "eval_steps_per_second": 6.374,
+      "epoch": 1.0827586206896551,
+      "step": 40
+    },
+    {
+      "loss": 1.5821599006652831,
+      "grad_norm": 1.639149785041809,
+      "learning_rate": 4.347826086956522e-05,
+      "epoch": 1.2206896551724138,
+      "step": 45
+    },
+    {
+      "loss": 1.5122841835021972,
+      "grad_norm": 1.9283467531204224,
+      "learning_rate": 3.6231884057971014e-05,
+      "epoch": 1.3586206896551725,
+      "step": 50
+    },
+    {
+      "eval_loss": 1.6345326900482178,
+      "eval_runtime": 2.7983,
+      "eval_samples_per_second": 14.294,
+      "eval_steps_per_second": 7.147,
+      "epoch": 1.3586206896551725,
+      "step": 50
+    },
+    {
+      "loss": 1.5209731101989745,
+      "grad_norm": 1.7617000341415405,
+      "learning_rate": 2.8985507246376814e-05,
+      "epoch": 1.4965517241379311,
+      "step": 55
+    },
+    {
+      "loss": 1.4690903663635253,
+      "grad_norm": 1.8757904767990112,
+      "learning_rate": 2.173913043478261e-05,
+      "epoch": 1.6344827586206896,
+      "step": 60
+    },
+    {
+      "eval_loss": 1.5870622396469116,
+      "eval_runtime": 3.2416,
+      "eval_samples_per_second": 12.339,
+      "eval_steps_per_second": 6.17,
+      "epoch": 1.6344827586206896,
+      "step": 60
+    },
+    {
+      "loss": 1.6020380020141602,
+      "grad_norm": 2.0196523666381836,
+      "learning_rate": 1.4492753623188407e-05,
+      "epoch": 1.7724137931034483,
+      "step": 65
+    },
+    {
+      "loss": 1.540830707550049,
+      "grad_norm": 2.0860202312469482,
+      "learning_rate": 7.246376811594203e-06,
+      "epoch": 1.910344827586207,
+      "step": 70
+    },
+    {
+      "eval_loss": 1.566467523574829,
+      "eval_runtime": 2.8934,
+      "eval_samples_per_second": 13.825,
+      "eval_steps_per_second": 6.912,
+      "epoch": 1.910344827586207,
+      "step": 70
+    },
+    {
+      "eval_loss": 1.5645393133163452,
+      "eval_runtime": 4.0368,
+      "eval_samples_per_second": 9.909,
+      "eval_steps_per_second": 4.954,
+      "epoch": 2.0,
+      "step": 74
+    },
+    {
+      "train_runtime": 146.6668,
+      "train_samples_per_second": 3.955,
+      "train_steps_per_second": 0.505,
+      "total_flos": 865056400896000.0,
+      "train_loss": 2.1931739948891305,
+      "epoch": 2.0,
+      "step": 74
+    }
+  ]
+}

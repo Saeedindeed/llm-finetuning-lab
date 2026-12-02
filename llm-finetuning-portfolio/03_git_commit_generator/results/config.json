@@ -1,0 +1,28 @@
+{
+  "base_model": "unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit",
+  "max_length": 512,
+  "load_length": 1024,
+  "max_new_tokens": 128,
+  "template": {},
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "batch_size": 2,
+  "gradient_accumulation": 2,
+  "eval_steps": 5,
+  "seed": 3407,
+  "dataset_counts": [
+    72,
+    9,
+    9
+  ],
+  "versions": {
+    "unsloth": "2026.11.13",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.17.0",
+    "trl": "1.15.0",
+    "peft": "0.21.2",
+    "datasets": "4.8.5"
+  }
+}

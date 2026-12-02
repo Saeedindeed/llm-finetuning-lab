@@ -1,0 +1,1 @@
+https://huggingface.co/SaeedBasheir/Qwen2.5-Coder-1.5B-Commit-Generator
