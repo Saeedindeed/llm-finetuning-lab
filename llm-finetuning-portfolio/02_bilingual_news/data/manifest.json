@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "train": 72,
+    "val": 12,
+    "test": 12
+  },
+  "categories": {
+    "train": {
+      "health": 12,
+      "transport": 12,
+      "education": 12,
+      "technology": 12,
+      "community": 12,
+      "environment": 12
+    },
+    "val": {
+      "environment": 2,
+      "education": 2,
+      "technology": 2,
+      "community": 2,
+      "transport": 2,
+      "health": 2
+    },
+    "test": {
+      "community": 2,
+      "environment": 2,
+      "education": 2,
+      "health": 2,
+      "transport": 2,
+      "technology": 2
+    }
+  },
+  "seed": 3407,
+  "synthetic": true,
+  "note": "New synthetic dataset; not a real-world benchmark."
+}

@@ -1,0 +1,49 @@
+{
+  "source": "User-reported Colab training log, original dataset; not a newly executed run",
+  "train_count": 310,
+  "validation_count": 40,
+  "test_count": 40,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "rank": 8,
+  "alpha": 16,
+  "train_runtime_seconds": 186,
+  "global_step": 117,
+  "trainable_parameters": 16515072,
+  "total_parameters": 4038983168,
+  "best_step": 80,
+  "best_validation_loss": 1.345791,
+  "loss_history": [
+    {
+      "step": 20,
+      "training_loss": 1.820763,
+      "validation_loss": 1.638294
+    },
+    {
+      "step": 40,
+      "training_loss": 1.53878,
+      "validation_loss": 1.449936
+    },
+    {
+      "step": 60,
+      "training_loss": 1.242686,
+      "validation_loss": 1.381805
+    },
+    {
+      "step": 80,
+      "training_loss": 1.053028,
+      "validation_loss": 1.345791
+    },
+    {
+      "step": 100,
+      "training_loss": 0.82805,
+      "validation_loss": 1.410001
+    },
+    {
+      "step": 117,
+      "training_loss": 0.77634,
+      "validation_loss": 1.437141
+    }
+  ],
+  "behavioral_evaluation": "Not verified"
+}

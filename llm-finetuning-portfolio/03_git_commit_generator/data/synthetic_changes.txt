@@ -1,0 +1,90 @@
+feature|auth.py|def login(user, password):|def login(user, password, otp=None):\n    verify_otp(user, otp)|Add optional one-time password verification to login
+feature|api/users.py|return users|return paginate(users, limit=limit, cursor=cursor)|Add cursor pagination to the users endpoint
+feature|reports.py|return render_html(rows)|return render_csv(rows) if format == 'csv' else render_html(rows)|Add CSV export for reports
+feature|settings.py|SUPPORTED = ['en']|SUPPORTED = ['en', 'ar']|Enable Arabic locale support
+feature|cache.py|return fetch_product(key)|return cache.get_or_set(key, lambda: fetch_product(key), ttl=60)|Cache product lookups for sixty seconds
+feature|notifications.py|send_email(event)|send_email(event)\n    send_push(event)|Send push notifications alongside email alerts
+feature|search.py|query = select(Product)|query = select(Product).where(Product.name.ilike(f'%{term}%'))|Add case-insensitive product name search
+feature|profile.py|return user.name|return {'name': user.name, 'avatar': user.avatar_url}|Include avatar URLs in profile responses
+feature|orders.py|return create_order(cart)|return create_order(cart, delivery_note=delivery_note)|Accept delivery notes when creating orders
+feature|app.py|app = FastAPI()|app = FastAPI()\n@app.get('/health')\ndef health(): return {'status': 'ok'}|Expose a health check endpoint
+feature|upload.py|save_file(data)|validate_mime(data)\n    save_file(data)|Validate file types before saving uploads
+feature|audit.py|update_record(record)|update_record(record)\n    log_change(record.id, actor.id)|Record an audit event when updating records
+feature|dashboard.js|renderChart(values);|renderChart(values);\nrenderLegend(series);|Display a legend on dashboard charts
+feature|billing.py|total = subtotal|total = subtotal - calculate_discount(coupon, subtotal)|Apply coupon discounts to billing totals
+feature|client.py|response = requests.get(url)|response = requests.get(url, timeout=5)|Add a configurable request timeout default of five seconds
+feature|cli.py|parser.add_argument('--input')|parser.add_argument('--input')\nparser.add_argument('--dry-run', action='store_true')|Add a dry-run option to the command line parser
+feature|inventory.py|return stock|return {'stock': stock, 'reserved': reserved}|Expose reserved stock in inventory responses
+feature|tasks.py|run_job(job)|queue.enqueue(run_job, job)|Queue background jobs for asynchronous processing
+feature|db.py|engine = create_engine(url)|engine = create_engine(url, pool_pre_ping=True)|Enable database connection health checks
+feature|permissions.py|return user.is_admin|return user.is_admin or user.has_permission('export')|Allow authorized non-admin users to export data
+feature|calendar.py|return events|return [event for event in events if start <= event.date <= end]|Filter calendar events by date range
+feature|webhook.py|process(payload)|verify_signature(payload, signature)\n    process(payload)|Verify webhook signatures before processing payloads
+feature|table.ts|const columns = ['name'];|const columns = ['name', 'status'];|Add a status column to the results table
+feature|logging.py|logger.info(message)|logger.info(message, extra={'request_id': request_id})|Include request IDs in application logs
+feature|schema.sql|CREATE TABLE tags (id INT PRIMARY KEY);|CREATE TABLE tags (id INT PRIMARY KEY, label TEXT NOT NULL);|Store a required label for each tag
+feature|forms.js|submit(data);|submit({...data, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone});|Include the browser timezone in form submissions
+feature|metrics.py|return count|return {'count': count, 'latency_ms': latency}|Expose latency alongside request counts
+feature|config.py|MAX_SIZE = 1048576|MAX_SIZE = int(os.getenv('MAX_UPLOAD_SIZE', '1048576'))|Make the upload size limit configurable
+feature|bookmarks.py|return get_items(user)|return sorted(get_items(user), key=lambda x: x.created_at, reverse=True)|Sort bookmarks by most recent creation date
+feature|export.py|return rows|return [mask_email(row) for row in rows]|Mask email addresses in exported records
+defect|pagination.py|offset = page * size|offset = (page - 1) * size|Correct the offset for one-based pagination
+defect|totals.py|return sum(prices) / len(prices)|return sum(prices) / len(prices) if prices else 0|Avoid division by zero for empty price lists
+defect|dates.py|return datetime.now()|return datetime.now(timezone.utc)|Use timezone-aware UTC timestamps
+defect|auth.py|return token == expected|return hmac.compare_digest(token, expected)|Use constant-time comparison for authentication tokens
+defect|parser.py|return int(value)|return int(value.strip()) if value.strip() else None|Handle blank numeric input without raising an exception
+defect|cart.py|items.append(product)|if product.id not in [item.id for item in items]: items.append(product)|Prevent duplicate products from being added to the cart
+defect|invoice.py|total = price * qty + tax|total = (price * qty) * (1 + tax)|Calculate percentage tax on the invoice subtotal
+defect|files.py|path = root / name|path = root / Path(name).name|Prevent filename paths from escaping the upload directory
+defect|search.py|return term in title|return term.casefold() in title.casefold()|Fix case-sensitive search matching
+defect|worker.py|lock.acquire()\n    run_task()\n    lock.release()|with lock:\n        run_task()|Release worker locks even when tasks fail
+defect|api.py|raise HTTPException(500, 'missing')|raise HTTPException(404, 'missing')|Return not found instead of server error for missing resources
+defect|form.js|if (!value) showError();|if (!value.trim()) showError();|Reject whitespace-only form values
+defect|currency.py|total = float(amount) * qty|total = Decimal(amount) * qty|Avoid floating point rounding errors in currency calculations
+defect|session.py|session.commit()|try: session.commit()\n    except Exception: session.rollback(); raise|Roll back the database session when a commit fails
+defect|retry.py|while True: call()|for _ in range(max_attempts):\n    if call(): break|Bound retry attempts to prevent endless loops
+defect|render.js|element.innerHTML = userText;|element.textContent = userText;|Render user text without interpreting it as HTML
+defect|config.py|DEBUG = bool(os.getenv('DEBUG'))|DEBUG = os.getenv('DEBUG', '').lower() == 'true'|Parse the debug environment flag correctly
+defect|report.py|return rows[0]|return rows[0] if rows else None|Handle empty report results safely
+defect|queue.py|message = queue.pop(0)|message = queue.popleft()|Remove the next item correctly from a deque
+defect|encoding.py|return open(path).read()|return Path(path).read_text(encoding='utf-8')|Read text files using explicit UTF-8 encoding
+defect|limits.py|if count > maximum: reject()|if count >= maximum: reject()|Reject requests when the rate limit is reached
+defect|orders.py|order.status = 'paid'|if payment.confirmed: order.status = 'paid'|Mark orders as paid only after payment confirmation
+defect|filters.py|return [r for r in rows if r.active is True]|return [r for r in rows if bool(r.active)]|Recognize truthy active flags in record filters
+defect|download.py|return response.content|response.raise_for_status()\n    return response.content|Reject unsuccessful download responses
+defect|user.py|name = data['name']|name = data.get('name', '')|Handle missing names in user payloads
+defect|cleanup.py|os.remove(path)|if os.path.isfile(path): os.remove(path)|Skip missing files during cleanup
+defect|stats.py|return max(values)|return max(values, default=None)|Handle empty datasets when calculating maximum values
+defect|ui.js|button.disabled = true;\nawait save();\nbutton.disabled = false;|button.disabled = true;\ntry { await save(); } finally { button.disabled = false; }|Re-enable the save button after failed requests
+defect|query.py|return db.execute(f'SELECT * FROM users WHERE id={uid}')|return db.execute(text('SELECT * FROM users WHERE id=:uid'), {'uid': uid})|Parameterize user lookup queries
+defect|shipping.py|return weight * rate|return max(0, weight) * rate|Prevent negative shipping charges for invalid weights
+poc|experiments/embeddings.py|# placeholder|vectors = encoder.encode(sample_texts)\nprint(vectors.shape)|Prototype local text embedding generation
+poc|experiments/streaming.py|# placeholder|for chunk in llm.stream(prompt): print(chunk.content, end='')|Prototype streaming model responses
+poc|experiments/vector_search.py|# placeholder|index.add(vectors)\nprint(index.search(query, k=3))|Prototype similarity retrieval with a vector index
+poc|experiments/ocr.py|# placeholder|text = ocr.readtext(sample_image)\nprint(text)|Test text extraction from a sample image
+poc|experiments/classifier.py|# placeholder|model.fit(X_train, y_train)\nprint(model.score(X_test, y_test))|Prototype a baseline text classifier
+poc|experiments/redis.py|# placeholder|client.set('demo', 'ok', ex=10)\nprint(client.get('demo'))|Test Redis key expiration in a sandbox
+poc|experiments/async_api.py|# placeholder|results = await asyncio.gather(*(fetch(u) for u in urls))|Prototype concurrent API requests
+poc|experiments/duckdb.py|# placeholder|print(duckdb.sql('SELECT count(*) FROM sample.parquet'))|Explore querying Parquet files with DuckDB
+poc|experiments/agent.py|# placeholder|agent = build_agent(tools=[calculator])\nprint(agent.invoke(question))|Prototype an agent with a calculator tool
+poc|experiments/metrics.py|# placeholder|print(precision_score(labels, predictions))\nprint(recall_score(labels, predictions))|Explore precision and recall on sample predictions
+poc|experiments/rag.py|# placeholder|docs = retriever.invoke(question)\nanswer = llm.invoke(format_prompt(docs, question))|Prototype retrieval augmented question answering
+poc|experiments/batch.py|# placeholder|for batch in batched(records, 32): model.predict(batch)|Explore batched inference with sample records
+poc|experiments/websocket.py|# placeholder|async with websockets.connect(uri) as ws: await ws.send('ping')|Test a WebSocket connection prototype
+poc|experiments/etl.py|# placeholder|df = pd.read_csv('sample.csv').drop_duplicates()\ndf.to_parquet('sample.parquet')|Prototype CSV cleaning and Parquet conversion
+poc|experiments/cache.py|# placeholder|@lru_cache(maxsize=128)\ndef calculate(x): return expensive(x)|Explore in-memory caching for repeated calculations
+poc|experiments/chunker.py|# placeholder|chunks = splitter.split_text(document)\nprint(len(chunks))|Test document chunking with a sample document
+poc|experiments/langdetect.py|# placeholder|for text in samples: print(detect(text))|Explore language detection on multilingual samples
+poc|experiments/quantization.py|# placeholder|quantized = torch.ao.quantization.quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)|Test dynamic quantization of a sample model
+poc|experiments/scheduler.py|# placeholder|scheduler.add_job(print_status, 'interval', seconds=30)|Prototype interval-based task scheduling
+poc|experiments/schema.py|# placeholder|print(Response.model_validate_json(raw_output))|Test structured response validation using Pydantic
+poc|experiments/audio.py|# placeholder|samples, sr = sf.read('sample.wav')\nprint(samples.shape, sr)|Explore audio sample loading and metadata
+poc|experiments/graphs.py|# placeholder|graph.add_edge('start', 'review')\nprint(list(graph.edges))|Prototype a simple review workflow graph
+poc|experiments/benchmark.py|# placeholder|start = perf_counter()\nmodel.predict(sample)\nprint(perf_counter() - start)|Measure baseline inference latency in a sandbox
+poc|experiments/sqlite.py|# placeholder|db = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE demo (id INT)')|Test an in-memory SQLite database
+poc|experiments/prompt.py|# placeholder|for template in templates: print(llm.invoke(template.format(query=q)))|Compare prompt templates on a sample query
+poc|experiments/validation.py|# placeholder|errors = schema.validate(sample_records, lazy=True)|Explore schema validation for sample records
+poc|experiments/plot.py|# placeholder|plt.scatter(features[:, 0], features[:, 1], c=labels)\nplt.show()|Prototype a labeled feature visualization
+poc|experiments/tokenizer.py|# placeholder|print([len(tokenizer.encode(x)) for x in sample_texts])|Measure token lengths on example texts
+poc|experiments/feature_store.py|# placeholder|store.write_table(sample_features)\nprint(store.read_table('demo'))|Prototype feature store read and write operations
+poc|experiments/mock_api.py|# placeholder|transport = httpx.MockTransport(handler)\nclient = httpx.Client(transport=transport)|Test mocked HTTP responses in a sandbox
