@@ -23,7 +23,7 @@ I kept the training code visible in each notebook and shared the evaluation and 
 
 ## Current experiment status
 
-I completed the original Pizza Palace training run in 3m 06s, with 117 optimizer steps and a minimum validation loss of 1.345791 at step 80. Validation loss increased afterward. The revised run is prepared, as are the bilingual and commit experiments, but their GPU results and Hub publication have not yet been verified. See the project-specific README and actual execution results after running.
+All three projects have completed training and held-out evaluation. I also ran an earlier Pizza Palace experiment on the original 390-conversation dataset. My follow-up Pizza experiment reduced mean response length from 56.59 to 13.27 words (44 assistant turns), but did not establish improved hospitality. Bilingual output format compliance improved from 1/12 to 12/12; Git commit format compliance improved from 1/9 to 9/9. See the [portfolio landing page](../README.md) and individual READMEs for actual results, model links and limitations.
 
 ## Technical notes
 
