@@ -11,7 +11,7 @@ I built three applied fine-tuning experiments to explore how open-weight languag
 | Project | Objective | Base model | Status |
 |---|---|---|---|
 | [01 · Pizza Palace](llm-finetuning-portfolio/01_pizza_palace/) | Empathetic, natural and grounded customer service | Qwen3-4B | Trained; [Hub model](https://huggingface.co/SaeedBasheir/Qwen3-4B-Pizza-Hospitality) |
-| [02 · Bilingual News](llm-finetuning-portfolio/02_bilingual_news/) | English and Arabic summaries, 40–45 words each | Qwen3-1.7B | Training pending |
+| [02 · Bilingual News](llm-finetuning-portfolio/02_bilingual_news/) | English and Arabic summaries, 40–45 words each | Qwen3-1.7B | Trained; [Hub model](https://huggingface.co/SaeedBasheir/Qwen3-1.7B-Bilingual-News) |
 | [03 · Git Commit Generator](llm-finetuning-portfolio/03_git_commit_generator/) | Ticket-aware, categorized commit messages | Qwen2.5-Coder-1.5B-Instruct | Training pending |
 
 ## 01 — Behavioral fine-tuning
@@ -31,7 +31,13 @@ I wanted to improve how a restaurant assistant responds, not teach it a menu. I 
 
 ![Actual reported training and validation loss from Pizza Palace experiment 001](assets/pizza-training-loss.svg)
 
-**What I learned:** Validation loss rose after step 80 even as training loss continued falling. I configured validation-based checkpoint selection and prepared a shorter, lower-learning-rate experiment to investigate overfitting. Loss alone does not prove improved hospitality; a paired response-quality comparison is still needed as public evidence.
+**Follow-up experiment:** I trained for two epochs at a learning rate of 1e-4 on the 370-conversation fallback split (290/40/40). Validation loss declined from 2.582706 at step 10 to 1.564539 at step 74; training took 146.7 seconds. This different split prevents a direct comparison of absolute loss across the two runs.
+
+| Held-out metric (44 assistant turns) | Base | Fine-tuned |
+|---|---:|---:|
+| Mean response length (words) | 56.59 | 13.27 |
+
+**76.5% shorter responses.** I observed more concise replies, but concision alone does not establish better hospitality. In some cases the model lost useful detail or repeated a question. See the [actual response examples and limitations](llm-finetuning-portfolio/01_pizza_palace/README.md).
 
 [Notebook](llm-finetuning-portfolio/01_pizza_palace/finetune.ipynb) · [Dataset](llm-finetuning-portfolio/01_pizza_palace/data/) · [Reported metrics](llm-finetuning-portfolio/01_pizza_palace/results/experiment_001_reported.json) · [Published adapter on Hugging Face](https://huggingface.co/SaeedBasheir/Qwen3-4B-Pizza-Hospitality)
 
@@ -40,7 +46,20 @@ I wanted to improve how a restaurant assistant responds, not teach it a menu. I 
 I designed a multilingual experiment that generates a concise English summary and a concise Arabic summary from one news article. I enforce a 40–45-word target per language and group translations of the same fictional story in the same data split to prevent cross-language leakage.
 
 **Dataset:** 96 AI-assisted examples from 48 fictional events.  
-**Evaluation:** Format and word-count compliance, ROUGE-L for each language, and inspection of factual fidelity and fluency.
+**Training:** 36 steps, 59.9 seconds, minimum measured validation loss 0.848739 (step 36).
+
+| Held-out metric (12 articles) | Base | Fine-tuned |
+|---|---:|---:|
+| Exact output format | 8.3% | **100%** |
+| English 40–45 words | 0% | 16.7% |
+| Arabic 40–45 words | 0% | 25.0% |
+| Both lengths correct | 0% | 16.7% |
+| English ROUGE-L F1 | 0.0333 | 0.6144 |
+| Arabic ROUGE-L F1 | 0.0108 | 0.4702 |
+
+The model learned the requested structure, but length compliance and factual fidelity remain incomplete. ROUGE-L assigns zero to format failures, so the increase also reflects formatting improvements.
+
+[Published adapter on Hugging Face](https://huggingface.co/SaeedBasheir/Qwen3-1.7B-Bilingual-News)
 
 [Notebook](llm-finetuning-portfolio/02_bilingual_news/finetune.ipynb) · [Dataset](llm-finetuning-portfolio/02_bilingual_news/data/) · [Methodology](llm-finetuning-portfolio/02_bilingual_news/README.md)
 
@@ -82,6 +101,6 @@ Open the relevant notebook in Google Colab with a T4 GPU. Download the repositor
 
 ## Scope and limitations
 
-These are controlled learning experiments, not production-ready systems. My datasets are small, fictional and AI-assisted, and some examples use repeated templates. The repository includes a 370-conversation Pizza Palace fallback split; the historical metrics above refer to the separate original 390-conversation run. I do not compare adapters across different test splits. The news and Git experiments have not yet produced verified GPU results. The Hugging Face link was supplied after publishing; the exact uploaded checkpoint has not been independently verified.
+These are controlled learning experiments, not production-ready systems. My datasets are small, fictional and AI-assisted, and some examples use repeated templates. The repository includes a 370-conversation Pizza Palace fallback split; the historical metrics above refer to the separate original 390-conversation run. I do not compare adapters across different test splits. The Pizza Palace follow-up and bilingual news results above are taken from the exported training and evaluation artifacts. Git commit generation is still pending. The exported artifacts record the two Hub URLs; I have not independently verified the remote adapter files.
 
 I developed this portfolio as an extension of classroom fine-tuning exercises, adapting the tasks, datasets, evaluation and publishing workflow for my own portfolio.
